@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Form</title>
+  <link rel="stylesheet" href="../src/css/Employee.css">
+</head>
+<body>
+
+  <div class="form-container">
+
+    <h1>Add Employee</h1>
+
+    <form onsubmit="submitEmployee(event)">
+
+      <input type="text" id="id" placeholder="Employee ID" required>
+
+      <input type="text" id="name" placeholder="Employee Name" required>
+
+      <input type="text" id="department" placeholder="Department" required>
+
+      <input type="number" id="salary" placeholder="Salary" required>
+
+      <input type="text" id="skills" placeholder="Skills" required>
+
+      <input type="text" id="city" placeholder="City" required>
+
+      <input type="text" id="state" placeholder="State" required>
+
+      <input type="text" id="pincode" placeholder="Pincode" required>
+
+      <input type="email" id="email" placeholder="Email" required>
+
+      <input type="text" id="experience" placeholder="Experience" required>
+
+      <input type="text" id="role" placeholder="Role" required>
+
+      <input type="text" id="phone" placeholder="Phone Number" required>
+
+      <select id="status">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+
+      <button type="submit">
+        Submit
+      </button>
+
+    </form>
+
+  </div>
+
+  <script src="../src/EmployeeForm.js"></script>
+
+</body>
+</html>
