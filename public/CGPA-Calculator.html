@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGPA Calculator</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+        }
+
+        .container{
+            width: 400px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1{
+            color: #0077ff;
+            margin-bottom: 10px;
+        }
+
+        p{
+            color: gray;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        button{
+            background: #0077ff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background: #005ad1;
+            transform: scale(1.05);
+        }
+
+        .result-box{
+            margin-top: 25px;
+            padding: 20px;
+            background: #f4f8ff;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .result-box h2{
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        .result{
+            font-size: 18px;
+            line-height: 35px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .grade{
+            color: green;
+            font-size: 22px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>CGPA Calculator</h1>
+
+        <p>Calculate your CGPA easily using marks of all subjects</p>
+
+        <button onclick="calculateCGPA()">
+            Calculate Now
+        </button>
+
+        <div class="result-box" id="resultBox">
+
+            <h2>Your Result</h2>
+
+            <div class="result" id="result"></div>
+
+        </div>
+
+    </div>
+
+<script>
+
+function calculateCGPA()
+{
+    var subjects;
+    var marks;
+    var total = 0;
+    var cgpa;
+    var grade;
+    var i;
+
+    subjects = Number(prompt("Enter Number of Subjects"));
+
+    for(i = 1; i <= subjects; i++)
+    {
+        marks = Number(prompt("Enter Marks for Subject " + i));
+
+        // Skip if marks are 0
+        if(marks == 0)
+        {
+            continue;
+        }
+
+        // Stop if marks are greater than 100
+        if(marks > 100)
+        {
+            alert("Invalid Marks! Marks should not exceed 100");
+            break;
+        }
+
+        total = total + marks;
+    }
+
+    cgpa = total / subjects / 10;
+
+    // Grade using switch
+    switch(true)
+    {
+        case (cgpa >= 9):
+            grade = "A+";
+            break;
+
+        case (cgpa >= 8):
+            grade = "A";
+            break;
+
+        case (cgpa >= 7):
+            grade = "B";
+            break;
+
+        case (cgpa >= 6):
+            grade = "C";
+            break;
+
+        default:
+            grade = "Fail";
+    }
+
+    document.getElementById("resultBox").style.display = "block";
+
+    document.getElementById("result").innerHTML =
+        "Total Marks : " + total +
+        "<br>CGPA : " + cgpa.toFixed(2) +
+        "<br>Grade : <span class='grade'>" + grade + "</span>";
+}
+
+</script>
+
+</body>
+</html>
